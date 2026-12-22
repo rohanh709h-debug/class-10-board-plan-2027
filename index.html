@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Class 10 Board Plan 2027</title>
+<style>
+:root{--bg:#f3f6f8;--c:#fff;--t:#16232e;--m:#5b6b78;--l:#d8e0e6;--a:#0f6e8c;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#10171d;--c:#19232b;--t:#e8eef2;--m:#98a8b4;--l:#2c3a45;--a:#4fc3e0}}
+body{margin:0 auto;max-width:720px;padding:14px;background:var(--bg);color:var(--t);font:16px/1.5 system-ui,sans-serif}
+h1{font-size:22px;margin:4px 0}small{color:var(--m)}
+nav{display:flex;gap:6px;position:sticky;top:0;background:var(--bg);padding:8px 0}
+button{flex:1;padding:9px;border:1px solid var(--l);border-radius:8px;background:var(--c);color:var(--t)}
+button.on{background:var(--a);color:var(--bg)}
+section{background:var(--c);border:1px solid var(--l);border-radius:10px;padding:12px;margin:10px 0}
+section.now{border:2px solid var(--a)}
+label{display:flex;gap:10px;margin:8px 0}input{width:20px;height:20px;flex:none}
+input:checked+span{opacity:.5;text-decoration:line-through}
+h3{margin:0;font-size:16px}a{color:var(--a)}
+</style></head><body>
+<h1>Class 10 board plan</h1>
+<small>Study on Tue, Thu, Sat and Sunday. Mon, Wed, Fri are for JEE. BPT: Maths 78, English 68, Hindi 62, Science 62, SST 52.</small>
+<p><small><b>Each chapter:</b> NCERT, then RACE, then board-level module questions. Redo only the wrong ones. If time runs out, drop module questions first.</small></p><nav id="n"></nav><main id="v"></main>
+<script>
+// [name, do, skip]
+var S={SST:["jess,[
+["Nationalism in India","Timeline 1915–34, Non-Cooperation, Civil Disobedience, map places","Side leaders and long quotations"],
+["Money and Credit","Formal vs informal credit, collateral, SHGs, RBI","Memorising bank figures"],
+["Globalisation","MNCs, liberalisation, WTO, impact","Parts your school marks as deleted"],
+["Agriculture","Cropping seasons, crop conditions, reforms, crop map","Minor crop statistics"],
+["Power Sharing","Belgium vs Sri Lanka, forms of sharing","Extra history of either country"],
+["Federalism","Features, three lists, language policy, decentralisation","Article numbers"],
+["Development","Income, HDI, sustainability, table questions","Learning table values"],
+["Print Culture","China to Europe, India, reform debates, women readers","Every author and book name"],
+["Political Parties","Functions, challenges, reforms","Party-wise election detail"],
+["Minerals and Energy","Mineral and power map, conservation, renewables","Geological formation detail"],
+["Sectors of Economy","Three sectors, organised vs unorganised, MGNREGA, GDP","Exact percentages"],
+["Rise of Nationalism in Europe","French Revolution, unification of Germany and Italy, Balkans","Minor treaties"],
+["Resources, Forest, Water","Soils, land use, conservation, dams","Long lists of species"],
+["Gender, Religion, Caste + Outcomes","MCQ points, 3-mark arguments","Survey numbers"],
+["Global World (1 to 1.3), Manufacturing, Lifelines","Silk routes; industries and pollution; map for Lifelines","Sections after 1.3; Lifelines theory"]]],
+Science:["jesc,[
+["Life Processes","Diagrams: digestion, heart, nephron; respiration","Animal examples beyond NCERT"],
+["Electricity","Ohm, series and parallel, power numericals","JEE-level circuits"],
+["Metals and Non-metals","Reactivity series, ionic bonding, extraction, corrosion","Extra metallurgy"],
+["Light","Ray diagrams, mirror and lens numericals, refraction","Derivations outside NCERT"],
+["Acids, Bases and Salts","Indicators, pH, salt preparations and uses","Ionic equilibrium"],
+["Reproduction","Flower, human systems, contraception","Extra embryology"],
+["Control and Coordination","Reflex arc, brain, hormones","Nerve impulse chemistry"],
+["Carbon Compounds","Naming, homologous series, ethanol, ethanoic acid, soaps","Named organic reactions"],
+["Chemical Reactions","Balancing, reaction types, redox","Stoichiometry beyond NCERT"],
+["Heredity","Monohybrid and dihybrid crosses, sex determination","Evolution"],
+["Magnetic Effects","Field lines, thumb and left-hand rules, domestic circuit","Check syllabus before motor or generator"],
+["Human Eye + Environment","Defects, dispersion, scattering; food chain, waste","Long ozone chemistry"]]],
+Hindi:["jhsp,[
+["व्याकरण (16 अंक)","पदबंध, वाक्य रूपांतरण, समास, मुहावरे: 20 सवाल रोज़ के सेट","नियम रटना बिना अभ्यास"],
+["संचयन के तीनों पाठ","हरिहर काका, सपनों के से दिन, टोपी शुक्ला: पात्र और संदेश","पूरा पाठ रटना"],
+["स्पर्श प्रमुख पाठ","बड़े भाई साहब, तताँरा, डायरी, अब कहाँ, साखी, मनुष्यता, पावस","मधुर-मधुर, गिरगिट (पहले सिलेबस जाँचें)"],
+["लेखन","अनुच्छेद, पत्र, सूचना, विज्ञापन, ई-मेल: प्रारूप + समय","लंबी भूमिका"]]],
+English:["jeff,[
+["Writing and grammar","Letter formats, analytical paragraph, reported speech, editing","Fancy vocabulary lists"],
+["First Flight","Mandela, Letter to God, Flying, Sermon, Mijbil, Valli: themes and 6-mark links","Rewriting summaries"],
+["Footprints","Bholi, Thief’s Story, Necklace, Midnight Visitor, Scientist, Surgery","Hack Driver beyond one read"],
+["Poems","Amanda, Ball Poem, Custard, Fire and Ice, Tiger, Dust of Snow: devices","Animals"]]]};
+var P={},d=function(k,a){P[k]=a};
+var third=["Maths: Circles","Hindi: बड़े भाई साहब, डायरी, तताँरा, साखी, पद","English: Letter to God, Mandela, Flying, Anne Frank + Dust of Snow, Fire and Ice, Tiger","Maths: Areas Related to Circles","Hindi: तीसरी कसम, अब कहाँ, पतझर, कारतूस, मनुष्यता","English: Glimpses, Mijbil, Valli, Sermon, Proposal + Wild Animals, Ball Poem, Amanda","Hindi: पावस, तोप, कर चले, आत्मत्राण + संचयन (3)","English: Footprints first 5 lessons + Trees, Fog, Custard, Anne Gregory","Hindi: व्याकरण + लेखन के सारे प्रारूप","English: Footprints last 4 lessons + writing and grammar","Maths: Statistics","Maths: formulas + 1 PYQ section (BPT-2 tomorrow)"];
+var i=0;"2026-12-22 2026-12-24 2026-12-26 2026-12-27 2026-12-29 2026-12-31 2027-01-02 2027-01-03 2027-01-05 2027-01-07 2027-01-09 2027-01-10 2027-01-12 2027-01-14 2027-01-16 2027-01-19".split(" ").forEach(function(k,n){
+var sst="SST (1.5 h): "+(S.SST[1][n]?S.SST[1][n][0]:"weak-chapter recall + map");
+var pp={"2026-12-27":["SST",1],"2027-01-02":["English",1],"2027-01-03":["Science",1],"2027-01-10":["Hindi",1]}[k];
+if(pp)d(k,[paper(pp),"Check paper, redo 5 worst (45 min)",sst]);
+else{d(k,["Science (2 h): "+S.Science[1][i][0],sst,third[i]+" (1 h)"]);i++}});
+function paper(a){return {i:"p"+a[0]+a[1],t:"Paper (3 h): "+a[0]+" "+(a[1]<5?"Sample "+a[1]:"PYQ 2025-26")}}
+d("2027-01-17",["JEE Advanced Paper 1. No board work."]);
+d("2027-01-21",["English: literature + writing (BPT-2 tomorrow)"]);
+d("2027-01-23",["Science: Biology + Chemistry error list"]);
+d("2027-01-24",["Science: Physics numericals + diagrams (BPT-2 tomorrow)"]);
+d("2027-01-26",["Hindi: literature + grammar (BPT-2 tomorrow)"]);
+d("2027-01-28",["SST: recall + map (BPT-2 tomorrow)"]);
+("01-30 English 2,01-31 Maths 1,02-02 Maths 2,02-04 Science 2,02-06 Maths 3,02-07 SST 2,02-09 Maths 4,02-11 Hindi 2,02-13 Maths 5,02-14 English 3,02-18 Science 3,02-20 Science 4,02-21 Science 5,02-23 English 4,02-25 English 5,02-27 Hindi 3,02-28 Hindi 4,03-02 Hindi 5,03-04 SST 3,03-06 SST 4,03-07 SST 5").split(",").forEach(function(x){var a=x.split(" ");d("2027-"+a[0],[paper([a[1],+a[2]]),"Check paper, redo 5 worst (1 h)"])});
+d("2027-02-16",["Maths exam tomorrow: formulas and error notebook","Sleep early"]);
+[["02-17","Maths"],["02-22","Science"],["02-26","English"],["03-03","Hindi"],["03-08","Social Science"]].forEach(function(a){d("2027-"+a[0],["BOARD: "+a[1]])});
+["20 Maths","22 English","25 Science","27 Hindi","29 SST"].forEach(function(x){var a=x.split(" ");d("2027-01-"+a[0],["BPT-2: "+a[1]+" (JEE day, confirm)"])});
+var T={};try{T=JSON.parse(localStorage.getItem("b27"))||{}}catch(e){}
+var now=new Date(),td=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0"),tab="Next",sub="SST";
+function box(id,t){return '<label><input type="checkbox" data-i="'+id+'"'+(T[id]?" checked":"")+'><span>'+t+'</span></label>'}
+function day(k){return '<section class="'+(k==td?"now":"")+'"><h3>'+new Date(k+"T12:00").toDateString().slice(0,10)+'</h3>'+P[k].map(function(t,i){return t.i?box(t.i,t.t):box(k+i,t)}).join("")+'</section>'}
+function draw(){
+document.getElementById("n").innerHTML=["Next","All days","Chapters","Papers"].map(function(x){return '<button data-t="'+x+'" class="'+(x==tab?"on":"")+'">'+x+'</button>'}).join("");
+var h="",K=Object.keys(P).sort();
+if(tab=="Chapters"){h='<nav>'+Object.keys(S).map(function(s){return '<button data-s="'+s+'" class="'+(s==sub?"on":"")+'">'+s+'</button>'}).join("")+'</nav><small>Listed in priority order. Skip means spend no extra time, not ignore the syllabus.</small>';
+S[sub][1].forEach(function(c,i){h+='<section><h3>'+(i+1)+". "+c[0]+'</h3>'+'<p><b>Do:</b> '+c[1]+"</p>"+["NCERT read + exercises","RACE","Module (board-level only)"].map(function(z,j){return box(sub+i+"-"+j,z)}).join("")+'<small>Skip: '+c[2]+'</small></section>'});
+var B={SST:["jess3=0-5 History","jess1=0-7 Geography","jess4=0-5 Politics","jess2=0-5 Economics"],Science:["jesc1=0-13 Science"],Hindi:["jhsp1=0-14 Sparsh","jhsy1=0-3 Sanchayan"],English:["jeff1=0-9 First Flight","jefp1=0-9 Footprints"]};
+h+='<section><h3>NCERT books (official PDFs)</h3>'+B[sub].map(function(b){var p=b.split(" ");return '<p><a target="_blank" href="https://ncert.nic.in/textbook.php?'+p[0]+'">'+p.slice(1).join(" ")+'</a></p>'}).join("")+'</section>'}
+else if(tab=="Papers")h=["Maths","Science","SST","English","Hindi"].map(function(n){var r="";for(var j=1;j<6;j++)r+=box("p"+n+j,(j<5?"Sample "+j:"PYQ 2025-26"));return '<section><h3>'+n+'</h3>'+r+'</section>'}).join("");
+else h=K.filter(function(k){return tab!="Next"||k>=td}).slice(0,tab=="Next"?4:99).map(day).join("");
+document.getElementById("v").innerHTML=h}
+document.onclick=function(e){var x=e.target.dataset;if(x.t)tab=x.t;else if(x.s)sub=x.s;else return;draw()};
+document.onchange=function(e){T[e.target.dataset.i]=e.target.checked;try{localStorage.setItem("b27",JSON.stringify(T))}catch(err){}};
+draw();
+</script></body></html>
